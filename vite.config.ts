@@ -57,6 +57,7 @@ const toolIgnorePatterns = [
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/freecut/', 
   lint: {
     ...oxlintConfig,
     ignorePatterns: toolIgnorePatterns,
