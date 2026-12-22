@@ -11,7 +11,7 @@ import { routeTree } from './routeTree.gen'
 // Route errors (thrown from beforeLoad/loader) never reach the React
 // ErrorBoundary below — TanStack catches them first. Without this, they render
 // its untranslated built-in fallback with the message hidden in production.
-const router = createRouter({ routeTree, defaultErrorComponent: RouteErrorScreen })
+const router = createRouter({ routeTree, basepath: '/freecut', defaultErrorComponent: RouteErrorScreen })
 const LazyToaster = lazy(async () => {
   const { Toaster } = await import('@/components/ui/sonner')
   return { default: Toaster }
