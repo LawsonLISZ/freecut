@@ -40,7 +40,8 @@ import { usePathname } from './use-pathname'
  * waiting on storage initialization.
  */
 function isStorageProtectedPath(pathname: string): boolean {
-  return pathname.startsWith('/projects') || pathname.startsWith('/editor')
+  const cleanPath = pathname.replace(/^\/freecut/, '') || '/'
+  return cleanPath.startsWith('/projects') || cleanPath.startsWith('/editor')
 }
 
 const logger = createLogger('WorkspaceGate')
